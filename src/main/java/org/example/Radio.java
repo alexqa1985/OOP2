@@ -32,4 +32,14 @@ public class Radio {
             currentStation=currentStation-1;
         }
     }
+    public void increaseVolume(){
+        if (currentVolume<100){
+            currentVolume=currentVolume+1;
+        }
+    }
+    public void decreaseVolume(){
+        if (currentVolume>0){
+            currentVolume=currentVolume-1;
+        }
+    }
 }
