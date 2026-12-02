@@ -36,4 +36,32 @@ public class RadioTest {
         radio.setCurrentStation(10);
         Assertions.assertEquals(5,radio.getCurrentStation());
     }
+    @Test
+    public void shouldSwitchToNextStation() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(5);
+        radio.next();
+        Assertions.assertEquals(6,radio.getCurrentStation());
+    }
+    @Test
+    public void shouldSwitchFromLastStation() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(9);
+        radio.next();
+        Assertions.assertEquals(0,radio.getCurrentStation());
+    }
+    @Test
+    public void shouldSwitchToPreviousStation() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(5);
+        radio.prev();
+        Assertions.assertEquals(4,radio.getCurrentStation());
+    }
+    @Test
+    public void shouldSwitchFromFirstToLastStation() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(0);
+        radio.prev();
+        Assertions.assertEquals(9,radio.getCurrentStation());
+    }
 }
