@@ -64,4 +64,23 @@ public class RadioTest {
         radio.prev();
         Assertions.assertEquals(9,radio.getCurrentStation());
     }
+    @Test
+    public void shouldIncreaseVolume() {
+        Radio radio = new Radio();
+        radio.increaseVolume();
+        Assertions.assertEquals(1,radio.getCurrentVolume());
+    }
+    @Test
+    public void shouldDecreaseVolume() {
+        Radio radio = new Radio();
+        radio.increaseVolume();
+        radio.decreaseVolume();
+        Assertions.assertEquals(0,radio.getCurrentVolume());
+    }
+    @Test
+    public void shouldNotDecreaseVolumeMin() {
+        Radio radio = new Radio();
+        radio.decreaseVolume();
+        Assertions.assertEquals(0,radio.getCurrentVolume());
+    }
 }
